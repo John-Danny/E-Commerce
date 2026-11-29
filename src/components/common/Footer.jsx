@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <footer className="w-full bg-surface-gray">
+    <footer className="w-full bg-surface-gray ">
       <div className="max-w-300 mx-auto p-4">
         <div className="flex flex-col gap-4 pb-8 border-b border-[#ddd] mb-4 md:grid md:grid-cols-3">
           <div className="w-full pr-8">
