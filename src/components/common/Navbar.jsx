@@ -5,14 +5,22 @@ import {
   faShoppingBag,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import Button from "../ui/Button";
 import ModalUser from "@/features/auth/components/ModalUser";
 
 export default function Navbar() {
+  const { pathname } = useLocation();
+
   const [isOpenNav, setIsOpenNav] = useState(false);
   const [isOpenUser, setIsOpenUser] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsOpenNav(false);
+    setIsOpenUser(false);
+  }
 
   const getCssNavLink = ({ isActive }) => {
     let css =
