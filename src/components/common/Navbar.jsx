@@ -7,9 +7,12 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { NavLink, Link } from "react-router-dom";
 import { useState } from "react";
+import Button from "../ui/Button";
+import ModalUser from "@/features/auth/components/ModalUser";
 
 export default function Navbar() {
   const [isOpenNav, setIsOpenNav] = useState(false);
+  const [isOpenUser, setIsOpenUser] = useState(false);
 
   const getCssNavLink = ({ isActive }) => {
     let css =
@@ -96,11 +99,18 @@ export default function Navbar() {
           </div>
 
           <div className="flex gap-6 items-center">
-            <FontAwesomeIcon
-              icon={faUser}
-              size="base"
-              className="cursor-pointer"
-            />
+            <div className="relative">
+              <FontAwesomeIcon
+                icon={faUser}
+                size="base"
+                className="cursor-pointer"
+                onClick={() => {
+                  setIsOpenUser(!isOpenUser);
+                }}
+              />
+              <ModalUser isOpenUser={isOpenUser} />
+            </div>
+
             <span className="relative">
               <Link to="/cart">
                 <FontAwesomeIcon
