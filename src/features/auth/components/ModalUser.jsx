@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 const ModalUser = ({ isOpenUser }) => {
   return (
     <div
-      className={`absolute top-6 -right-10 w-60 md:w-80 p-4 bg-white border border-border rounded-lg ${isOpenUser ? "opacity-100" : "opacity-0"} transition-all duration-300 ease-out`}
+      className={`absolute top-6 -right-10 w-60 md:w-80 p-4 bg-white border border-border rounded-lg ${isOpenUser ? "opacity-100" : "hidden"} transition-all duration-300 ease-out`}
     >
       <div className="flex text-black items-center gap-2 pb-4 border-b border-border mb-4">
         <span className="w-11 h-7 bg-surface-gray border border-border rounded-full flex items-center justify-center text-ink-muted-48">

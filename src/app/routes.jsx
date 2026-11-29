@@ -6,6 +6,8 @@ import CartPage from "@/pages/CartPage";
 import { createBrowserRouter } from "react-router-dom";
 import LoginPage from "@/pages/LoginPage";
 import AuthLayout from "@/layouts/AuthLayout";
+import PaymentLayout from "@/layouts/PaymentLayout";
+import PaymentPage from "@/pages/PaymentPage";
 
 export const router = createBrowserRouter([
   {
@@ -37,6 +39,16 @@ export const router = createBrowserRouter([
       {
         path: "login",
         element: <LoginPage />,
+      },
+    ],
+  },
+
+  {
+    element: <PaymentLayout />,
+    children: [
+      {
+        path: "payment",
+        element: <PaymentPage />,
       },
     ],
   },

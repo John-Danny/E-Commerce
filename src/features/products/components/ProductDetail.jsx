@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import Button from "@/components/ui/Button";
 import QuantityButton from "@/components/ui/QuantityButton";
+import { Link } from "react-router-dom";
 
 const ProductDetail = () => {
   return (
@@ -36,7 +37,7 @@ const ProductDetail = () => {
         <div className="mt-4 flex gap-4">
           <Button>Thêm vào giỏ hàng</Button>
           <Button className="bg-transparent text-primary border border-primary hover:bg-surface-gray">
-            Mua ngay
+            <Link to="/payment">Mua ngay</Link>
           </Button>
         </div>
       </div>

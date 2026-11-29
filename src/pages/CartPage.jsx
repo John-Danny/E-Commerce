@@ -47,7 +47,9 @@ const CartPage = () => {
                   <span>Tổng thanh toán</span>
                   <span className="text-tag-line"> 16.480.000đ</span>
                 </p>
-                <Button className="w-full">Thanh toán</Button>
+                <Button className="w-full">
+                  <Link to="/payment">Thanh toán</Link>
+                </Button>
               </div>
             </div>
           </div>
