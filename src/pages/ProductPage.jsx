@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch, faCheck, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faSearch, faXmark } from "@fortawesome/free-solid-svg-icons";
 import ProductList from "@/features/products/components/ProductList";
 
 export default function ProductPage() {
@@ -40,7 +40,7 @@ export default function ProductPage() {
                 <input
                   type="text"
                   placeholder="Tìm kiếm sản phẩm"
-                  className="w-100 py-3 px-12 bg-canvas border border-border rounded-full focus:outline-primary text-[20px]"
+                  className="w-full py-3 px-12 bg-canvas border border-border rounded-full focus:outline-primary text-[20px]"
                 />
               </div>
             </div>

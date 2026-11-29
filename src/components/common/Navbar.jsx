@@ -41,7 +41,7 @@ export default function Navbar() {
             />
           </span>
 
-          <div className="flex items-center gap-4 ">
+          <div className="justify-self-center flex items-center gap-4 ">
             <Link to="/" className="font-bold">
               LUMI Store
             </Link>
@@ -95,7 +95,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="flex gap-8 items-center">
+          <div className="flex gap-6 items-center">
             <FontAwesomeIcon
               icon={faUser}
               size="base"
