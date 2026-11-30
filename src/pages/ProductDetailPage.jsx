@@ -2,7 +2,7 @@ import ProductDetail from "@/features/products/components/ProductDetail";
 import ProductList from "@/features/products/components/ProductList";
 import { NavLink, useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { getSingleProduct } from "@/features/products/services/productService";
+import { productApi } from "@/features/products/services/productService";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -14,7 +14,7 @@ const ProductDetailPage = () => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const data = await getSingleProduct(id);
+        const data = await productApi.getSingle(id);
         setProduct(data);
       } catch (e) {
         setError(e.message);

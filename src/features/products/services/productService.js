@@ -1,25 +1,17 @@
-import axios from "axios";
+import axiosClient from "@/services/axiosClient";
 
-const url = "https://fakestoreapi.com";
+export const productApi = {
+  get: (filters) => {
+    console.log(filters);
+    let params;
+    if (filters.category) {
+      params = new URLSearchParams({ ...filters, page: 1, limit: 4 });
+    } else {
+      params = new URLSearchParams({ page: 1, limit: 6 });
+    }
 
-export const getProducts = async (filters) => {
-  console.log(filters);
-  const params = new URLSearchParams({ ...filters, page: 1, limit: 4 });
-  try {
-    const response = await axios.get(`${url}/products`, { params: params });
-    return response.data;
-  } catch (e) {
-    console.error(e);
-    throw e;
-  }
-};
+    return axiosClient.get("/products", { params: params });
+  },
 
-export const getSingleProduct = async (id) => {
-  try {
-    const response = await axios.get(`${url}/products/${id}`);
-    return response.data;
-  } catch (e) {
-    console.error(e);
-    throw e;
-  }
+  getSingle: (id) => axiosClient.get(`/products/${id}`),
 };

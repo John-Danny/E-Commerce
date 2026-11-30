@@ -1,4 +1,4 @@
-import { getProducts } from "../services/productService";
+import { productApi } from "../services/productService";
 import ProductItem from "./ProductItem";
 import { useState, useEffect } from "react";
 
@@ -11,7 +11,7 @@ const ProductList = ({ category }) => {
     const loadData = async () => {
       try {
         setLoading(true);
-        const data = await getProducts({ category: category });
+        const data = await productApi.get({ category: category });
         setProducts(data);
       } catch (e) {
         setError(e.message);

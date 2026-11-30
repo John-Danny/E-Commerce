@@ -8,6 +8,7 @@ import LoginPage from "@/pages/LoginPage";
 import AuthLayout from "@/layouts/AuthLayout";
 import PaymentLayout from "@/layouts/PaymentLayout";
 import PaymentPage from "@/pages/PaymentPage";
+import ProtectedRoute from "@/components/common/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -44,6 +45,9 @@ export const router = createBrowserRouter([
   },
 
   {
+    // element: <ProtectedRoute />,
+    // children: [
+    //   {
     element: <PaymentLayout />,
     children: [
       {
@@ -51,5 +55,7 @@ export const router = createBrowserRouter([
         element: <PaymentPage />,
       },
     ],
+    //   },
+    // ],
   },
 ]);

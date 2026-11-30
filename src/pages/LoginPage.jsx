@@ -1,16 +1,58 @@
 import Button from "@/components/ui/Button";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowLeft,
   faEye,
   faEyeSlash,
+  faExclamation,
 } from "@fortawesome/free-solid-svg-icons";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+
+const loginSchema = z.object({
+  username: z.string().trim().min(1, "Vui lòng nhập tên đăng nhập"),
+  password: z.string().min(1, "Mật khẩu không được để trống"),
+});
 
 const LoginPage = () => {
-  const [isHidePassword, setIsHidePassword] = useState(true);
+  const { isAuthenticated, login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
+  const [isHidePassword, setIsHidePassword] = useState(true);
+  const [serverError, setServerError] = useState("");
+
+  const from = location.state?.from?.pathname || "";
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(loginSchema),
+  });
+
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  const onSubmit = async (data) => {
+    setServerError("");
+    try {
+      await login(data);
+      navigate(from, { replace: true });
+    } catch (error) {
+      if (error.response?.status === 401) {
+        setServerError("Tên đăng nhập hoặc mật khẩu không chính xác");
+      } else {
+        setServerError("Không thể kết nối máy chủ");
+      }
+    }
+  };
   return (
     <div className="w-120 mx-auto px-4">
       <div className="w-full bg-canvas border border-border rounded-lg flex flex-col gap-4 p-6">
@@ -19,14 +61,26 @@ const LoginPage = () => {
           <h1 className="text-display-md font-bold">Đăng nhập</h1>
           <p className="text-ink-muted-80">Chào mừng bạn quay trở lại</p>
         </div>
-        <form className="flex flex-col gap-4 pb-8 border-b border-border">
+        {serverError && (
+          <div className="w-full px-4 py-4 bg-error-container border border-[#ff606062] rounded-xl text-error text-caption flex gap-2">
+            <span className="px-0.5 border border-error rounded-full text-fine-print">
+              <FontAwesomeIcon icon={faExclamation} />
+            </span>
+            <p>{serverError}</p>
+          </div>
+        )}
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="flex flex-col gap-4 pb-8 border-b border-border"
+        >
           <div>
             <label className="inline-block text-caption font-bold mb-1">
-              Email
+              Username
             </label>
             <input
-              type="email"
-              placeholder="nhap@lumistore.vn"
+              type="text"
+              {...register("username")}
+              placeholder="JohnDanny"
               className="px-4 py-2 w-full border border-border rounded-md text-base focus:outline-primary"
               required
             />
@@ -39,6 +93,7 @@ const LoginPage = () => {
             <div className="relative">
               <input
                 type={isHidePassword ? "password" : "text"}
+                {...register("password")}
                 placeholder="Nhập mật khẩu"
                 className="px-4 py-2 w-full border border-border rounded-md text-base focus:outline-primary"
                 required
@@ -57,7 +112,9 @@ const LoginPage = () => {
             </div>
           </div>
 
-          <Button className="w-full mt-4">Đăng nhập</Button>
+          <Button className="w-full mt-4">
+            {isSubmitting ? "Đang đăng nhập...." : "Đăng nhập"}
+          </Button>
         </form>
         <div className="w-full text-caption">
           <p className="text-center mb-4">
