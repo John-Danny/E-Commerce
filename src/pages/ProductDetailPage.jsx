@@ -1,11 +1,38 @@
 import ProductDetail from "@/features/products/components/ProductDetail";
 import ProductList from "@/features/products/components/ProductList";
-import { NavLink } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { getSingleProduct } from "@/features/products/services/productService";
 
 const ProductDetailPage = () => {
+  const { id } = useParams();
+  const [product, setProduct] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        const data = await getSingleProduct(id);
+        setProduct(data);
+      } catch (e) {
+        setError(e.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [id]);
+
   const getNavPageHeaderCss = ({ isActive }) => {
     return isActive ? "text-[#000] cursor-text" : "hover:text-primary";
   };
+
+  if (error) {
+    <div className="text-body font-bold text-center">{error}</div>;
+  }
+
   return (
     <div>
       <section>
@@ -20,20 +47,23 @@ const ProductDetailPage = () => {
               Sản phẩm
             </NavLink>
             <span>/</span>
-            <NavLink to="/products/1" className={getNavPageHeaderCss}>
-              LUMI T-Shirt Jean
+            <NavLink
+              to={`/products/${product.id}`}
+              className={getNavPageHeaderCss}
+            >
+              {product.title}
             </NavLink>
           </div>
 
           {/* Product Detail */}
-          <ProductDetail />
+          <ProductDetail loading={loading} product={product} />
 
           {/* Related products */}
           <div className="w-full mt-12 mb-12">
             <h2 className="text-display-md font-bold mb-2 ">
               Có thể bạn cũng thích
             </h2>
-            <ProductList />
+            {!loading && <ProductList category={product.category} />}
           </div>
         </div>
       </section>

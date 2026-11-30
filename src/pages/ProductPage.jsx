@@ -182,7 +182,7 @@ export default function ProductPage() {
                     />
                   </span>
                 </div>
-                <div>
+                <div className="mt-4">
                   <span className="mr-2">Sắp xếp: </span>
                   <select className="px-4 py-4 border border-border rounded-md">
                     <option selected>Mặc định</option>
