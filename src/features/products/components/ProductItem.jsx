@@ -1,7 +1,10 @@
 import Button from "@/components/ui/Button";
+import { useCart } from "@/contexts/CartContext";
 import { Link } from "react-router-dom";
 
 const ProductItem = ({ product }) => {
+  const { addToCart } = useCart();
+
   return (
     <div className="w-full border border-border rounded-2xl p-4 flex flex-col justify-between gap-4">
       <div className="w-full h-100 bg-surface-gray rounded-sm overflow-hidden">
@@ -19,7 +22,13 @@ const ProductItem = ({ product }) => {
         <span>{product.price}$</span>
       </div>
       <div className="flex items-center justify-between">
-        <Button>Thêm vào giỏ</Button>
+        <Button
+          onClick={() => {
+            addToCart(product);
+          }}
+        >
+          Thêm vào giỏ
+        </Button>
         <Link
           to={`/products/${product.id}`}
           className="text-caption text-primary hover:text-primary-focus hover:underline"

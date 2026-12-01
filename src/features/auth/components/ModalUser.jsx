@@ -45,7 +45,7 @@ const ModalUser = ({ isOpenUser }) => {
       {isAuthenticated ? (
         <Button
           onClick={logout}
-          className="w-full bg-surface-gray border border-border text-red-500"
+          className="w-full bg-surface-gray border border-border text-red-500 hover:bg-white!"
         >
           <span className="mr-1">
             <FontAwesomeIcon icon={faArrowRightFromBracket} />

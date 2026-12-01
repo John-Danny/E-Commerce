@@ -3,8 +3,12 @@ import Button from "@/components/ui/Button";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
+import { useEffect } from "react";
+import { useCart } from "@/contexts/CartContext";
 
 const CartPage = () => {
+  const { totalPrice } = useCart();
+
   return (
     <div className="my-20 md:py-20">
       <section>
@@ -45,7 +49,10 @@ const CartPage = () => {
               <div>
                 <p className="flex items-center justify-between py-4 font-bold">
                   <span>Tổng thanh toán</span>
-                  <span className="text-tag-line"> 16.480.000đ</span>
+                  <span className="text-tag-line">
+                    {" "}
+                    {Math.round(totalPrice * 100) / 100}$
+                  </span>
                 </p>
                 <Button className="w-full">
                   <Link to="/payment">Thanh toán</Link>

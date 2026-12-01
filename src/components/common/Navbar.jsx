@@ -8,6 +8,7 @@ import {
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import ModalUser from "@/features/auth/components/ModalUser";
+import { useCart } from "@/contexts/CartContext";
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [isOpenNav, setIsOpenNav] = useState(false);
   const [isOpenUser, setIsOpenUser] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
+  const { totalQuantity } = useCart();
 
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -128,7 +130,7 @@ export default function Navbar() {
                 />
               </Link>
               <span className="inline-block w-4 h-4 bg-primary rounded-full text-fine-print text-center font-bold absolute top-0 right-0 transform -translate-y-1/2 translate-x-1/2">
-                2
+                {totalQuantity}
               </span>
             </span>
           </div>

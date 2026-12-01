@@ -4,8 +4,10 @@ import Button from "@/components/ui/Button";
 import QuantityButton from "@/components/ui/QuantityButton";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useCart } from "@/contexts/CartContext";
 
 const ProductDetail = ({ loading, product }) => {
+  const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
 
   const handleClickQuantity = (step) => {
@@ -66,7 +68,13 @@ const ProductDetail = ({ loading, product }) => {
           handleClickQuantity={handleClickQuantity}
         />
         <div className="mt-4 flex gap-4">
-          <Button>Thêm vào giỏ hàng</Button>
+          <Button
+            onClick={() => {
+              addToCart(product, quantity);
+            }}
+          >
+            Thêm vào giỏ hàng
+          </Button>
           <Button className="bg-transparent text-primary border border-primary hover:bg-surface-gray">
             <Link to="/payment">Mua ngay</Link>
           </Button>
