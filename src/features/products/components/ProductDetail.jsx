@@ -9,6 +9,7 @@ import { useCart } from "@/contexts/CartContext";
 const ProductDetail = ({ loading, product }) => {
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const totalPrice = product.price * quantity;
 
   const handleClickQuantity = (step) => {
     if (quantity == 1 && step < 0) {
@@ -74,9 +75,6 @@ const ProductDetail = ({ loading, product }) => {
             }}
           >
             Thêm vào giỏ hàng
-          </Button>
-          <Button className="bg-transparent text-primary border border-primary hover:bg-surface-gray">
-            <Link to="/payment">Mua ngay</Link>
           </Button>
         </div>
       </div>

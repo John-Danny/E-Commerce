@@ -1,8 +1,16 @@
+import { useCart } from "@/contexts/CartContext";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 
 const PaymentPage = () => {
+  const { items, totalPrice, clearCart } = useCart();
+  const vietnamePrice = totalPrice * 27 * 1000;
+
+  if (items.length === 0) {
+    return <Navigate to="/cart" replace />;
+  }
+
   return (
     <div className="w-full py-20 bg-surface-gray">
       <div className="max-w-300 mx-auto px-4">
@@ -19,7 +27,9 @@ const PaymentPage = () => {
             </span>
           </div>
           <div className="self-center bg-canvas p-6 border border-border rounded-lg">
-            <img src="https://img.vietqr.io/image/VCB-1036245726-compact2.svg?amount=520000&addInfo=Thanh+toan+don+hang&accountName=Le+Chi+Bao" />
+            <img
+              src={`https://img.vietqr.io/image/VCB-1036245726-compact2.svg?amount=${vietnamePrice}&addInfo=Thanh+toan+don+hang&accountName=Le+Chi+Bao`}
+            />
           </div>
         </div>
       </div>

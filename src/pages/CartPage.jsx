@@ -1,13 +1,17 @@
 import CartList from "@/features/cart/components/CartList";
 import Button from "@/components/ui/Button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
-import { useEffect } from "react";
 import { useCart } from "@/contexts/CartContext";
 
 const CartPage = () => {
   const { totalPrice } = useCart();
+  const navigate = useNavigate();
+
+  const handlePayment = () => {
+    navigate("/payment");
+  };
 
   return (
     <div className="my-20 md:py-20">
@@ -54,8 +58,8 @@ const CartPage = () => {
                     {Math.round(totalPrice * 100) / 100}$
                   </span>
                 </p>
-                <Button className="w-full">
-                  <Link to="/payment">Thanh toán</Link>
+                <Button onClick={handlePayment} className="w-full">
+                  <Link to={"/payment"}>Thanh toán</Link>
                 </Button>
               </div>
             </div>
