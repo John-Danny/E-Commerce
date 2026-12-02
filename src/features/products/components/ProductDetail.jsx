@@ -2,14 +2,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faStar } from "@fortawesome/free-solid-svg-icons";
 import Button from "@/components/ui/Button";
 import QuantityButton from "@/components/ui/QuantityButton";
-import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 
 const ProductDetail = ({ loading, product }) => {
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
-  const totalPrice = product.price * quantity;
 
   const handleClickQuantity = (step) => {
     if (quantity == 1 && step < 0) {

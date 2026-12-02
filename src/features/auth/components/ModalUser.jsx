@@ -9,7 +9,6 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const ModalUser = ({ isOpenUser }) => {
   const { user, isAuthenticated, logout } = useAuth();
-  console.log("a".toUpperCase());
   return (
     <div
       className={`absolute top-6 -right-10 w-60 md:w-80 p-4 bg-white border border-border rounded-lg ${isOpenUser ? "opacity-100" : "hidden"} transition-all duration-300 ease-out`}

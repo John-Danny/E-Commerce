@@ -20,14 +20,14 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    const status = error.config?.status;
+    const status = error.response?.status;
     const requestUrl = error.config?.url || "";
 
     const isLoginEndpoint = requestUrl.includes("/auth/login");
 
     if (status == 401 && !isLoginEndpoint) {
       localStorage.removeItem("access_token");
-      window.location.href = "/login";
+      window.dispatchEvent(new Event("auth:unauthorized"));
     }
 
     return Promise.reject(error);

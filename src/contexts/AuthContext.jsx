@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import { authApi } from "@/features/auth/services/authService.js";
 
@@ -31,6 +31,20 @@ export function AuthProvider({ children }) {
     return parseUserFromToken(token);
   });
 
+  const [sessionExpired, setSessionExpired] = useState(false);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setUser(null);
+      setSessionExpired(true);
+    };
+    window.addEventListener("auth:unauthorized", handleUnauthorized);
+
+    return () => {
+      window.removeEventListener("auth:unauthorized", handleUnauthorized);
+    };
+  }, []);
+
   const login = async (credentials) => {
     const response = await authApi.login(credentials);
     const token = response?.token;
@@ -53,6 +67,7 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider
       value={{
         user,
+        sessionExpired,
         isAuthenticated: Boolean(user),
         login,
         logout,

@@ -74,7 +74,7 @@ export default function HomePage() {
             <Link to="/products">Mua sắm ngay</Link>
           </Button>
 
-          <div class="w-full rounded-xl overflow-hidden">
+          <div className="w-full rounded-xl overflow-hidden">
             <img
               src={pattern}
               className="w-full h-full object-cover cursor-pointer hover:transform hover:scale-105 transition-all duration-300 ease-out"

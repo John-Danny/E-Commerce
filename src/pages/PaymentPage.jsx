@@ -6,6 +6,9 @@ import { Link, Navigate } from "react-router-dom";
 const PaymentPage = () => {
   const { items, totalPrice, clearCart } = useCart();
   const vietnamePrice = totalPrice * 27 * 1000;
+  const bankId = import.meta.env.VITE_PAYMENT_BANK_ID;
+  const accountNumber = import.meta.env.VITE_PAYMENT_ACCOUNT_NUMBER;
+  const accountName = import.meta.env.VITE_PAYMENT_ACCOUNT_NAME;
 
   if (items.length === 0) {
     return <Navigate to="/cart" replace />;
@@ -28,7 +31,7 @@ const PaymentPage = () => {
           </div>
           <div className="self-center bg-canvas p-6 border border-border rounded-lg">
             <img
-              src={`https://img.vietqr.io/image/VCB-1036245726-compact2.svg?amount=${vietnamePrice}&addInfo=Thanh+toan+don+hang&accountName=Le+Chi+Bao`}
+              src={`https://img.vietqr.io/image/${bankId}-${accountNumber}-compact2.svg?amount=${vietnamePrice}&addInfo=Thanh+toan+don+hang&accountName=${accountName}`}
             />
           </div>
         </div>

@@ -19,7 +19,7 @@ const loginSchema = z.object({
 });
 
 const LoginPage = () => {
-  const { isAuthenticated, login } = useAuth();
+  const { sessionExpired, isAuthenticated, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -69,6 +69,18 @@ const LoginPage = () => {
             <p>{serverError}</p>
           </div>
         )}
+
+        {sessionExpired && !serverError && (
+          <div className="w-full px-4 py-4 bg-error-container border border-[#ff606062] rounded-xl text-error text-caption flex gap-2">
+            <span className="px-0.5 border border-error rounded-full text-fine-print">
+              <FontAwesomeIcon icon={faExclamation} />
+            </span>
+            <p>
+              Phiên đăng nhập đã hết hạn. Vui lòng đăngn nhập lại để tiếp tục
+            </p>
+          </div>
+        )}
+
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col gap-4 pb-8 border-b border-border"
